@@ -1,0 +1,37 @@
+.app-header {
+    background-color: hsl(206, 32%, 14%);
+    border-bottom: rgb(173, 255, 105);
+    padding-left: 12px;
+    padding-right: 12px;
+    justify-content: space-between;
+    align-content: center;
+    line-height: 0.7rem;
+}
+
+.app-header-content {
+    padding: inherit;
+    justify-items: inherit;
+    align-items: inherit;
+    line-height: inherit;
+}
+
+.app-header-title {
+    --mantine-font-family-headings: Rubik Doodle Shadow;
+    letter-spacing: 1.2px;
+    size: 1.75rem;
+    font-weight: 600;
+}
+
+.app-header-tagline {
+    font-family: Caveat;
+    size: 1.1rem;
+}
+
+
+
+/* ------------------------------------------------------------ */
+/* DATA COMPONENTS */
+
+.measure-card-value {
+    font-family: var(--mantine-font-family-monospace);
+}
