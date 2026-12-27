@@ -14,6 +14,8 @@ import { Line } from "react-chartjs-2";
 import { getTimeSeriesOptions } from "../charts/chartOptions";
 import { getRiderTimeSeriesDatasets } from "../charts/chartData";
 
+import { useRiders } from "../context/RiderContext";
+
 
 ChartJS.register(
   LinearScale,
@@ -36,7 +38,9 @@ export function RiderTimeSeriesChart({
     unit: string
 }) {
 
-  const datasets = getRiderTimeSeriesDatasets(stats, measure);
+  const { riderLookup } = useRiders();
+  
+  const datasets = getRiderTimeSeriesDatasets(stats, measure, riderLookup);
   const options = getTimeSeriesOptions(yAxisTitle, unit);
 
   return <Line data={{ datasets }} options={options} />;

@@ -1,7 +1,7 @@
 import "./App.css"
 
 import { useData } from "./hooks/useData";
-import { getStats, getRides } from "./services/api";
+import { getStats, getRides, getRiders } from "./services/api";
 
 import { RiderSummaryTable } from "./components/RiderSummaryTable";
 import { RiderTimeSeriesChart } from "./components/RiderTimeSeriesChart";
@@ -17,7 +17,10 @@ import { AppHeader } from "./components/layout/AppHeader";
 function App() {
 
   const stats = useData(getStats).data;
-  const rides = useData(getRides).data;
+  
+
+
+  // const rides = useData(getRides).data;
 
 
   return (

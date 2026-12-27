@@ -1,5 +1,6 @@
 import type { Stats } from "../types/Stats";
 import type { Ride } from "../types/Ride";
+import type { Rider } from "../types/Rider";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -31,3 +32,14 @@ export async function getRides(): Promise<Ride[]> {
 }
 
 
+// ------------------------------------------------------------
+// GET RIDERS
+export async function getRiders(): Promise<Rider[]> {
+  const response = await fetch(`${API_BASE_URL}/riders`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch riders");
+  }
+
+  return response.json();
+}

@@ -1,12 +1,19 @@
 import { riderColors } from "../theme/riderColors";
 import type { Stats } from "../types/Stats";
+
 import { getRiderSummaries } from "../season/seasonRiderData";
 import { formatDuration } from "../utils/formatters";
 
+import { useRiders } from "../context/RiderContext";
+
 import { Table, Group, Box } from "@mantine/core";
+
+
 
 export function RiderSummaryTable({ stats }: { stats: Stats[] }) {
 
+  const { riderLookup } = useRiders();
+  
   const summaries = getRiderSummaries(stats);
 
   return (
@@ -37,7 +44,7 @@ export function RiderSummaryTable({ stats }: { stats: Stats[] }) {
                   bg={riderColors[rider.rider_id] ?? "#94a3b8"}
                   style={{ borderRadius: "50%" }}
                 />
-                Rider {rider.rider_id}
+                {riderLookup.get(rider.rider_id)?.rider_firstname ?? `Rider ${rider.rider_id}`}
               </Group>
             </Table.Th>
 

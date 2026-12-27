@@ -20,7 +20,4 @@ export interface Stats {
   ride_type_id: number;
   ride_type: string;
   notes: string | null;
-  rider_firstname: string;
-  rider_lastname: string;
-  rider_nickname: string | null;
 }

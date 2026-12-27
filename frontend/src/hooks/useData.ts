@@ -7,9 +7,6 @@ export function useData<T>(fetchData: () => Promise<T[]>) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    setError(null);
-
     fetchData()
       .then(setData)
       .catch(error => setError(error.message))
