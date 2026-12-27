@@ -1,11 +1,11 @@
 import type { Stats } from "../types/Stats"
 import type { RiderMeasure } from "../types/RiderMeasure"
-import { groupEntries } from "./grouping"
+import { groupEntries, sortGroupedEntriesById } from "./grouping"
 
 
 export function getRiderTimeSeries(stats: Stats[], measureType: RiderMeasure) {
 
-  const groupedEntries = Array.from(groupEntries(stats, row => row.rider_id).entries());
+  const groupedEntries = sortGroupedEntriesById(groupEntries(stats, row => row.rider_id));
 
   const riderEntries = groupedEntries.map(([riderId, riderStats]) => ({
     rider_id: riderId,
